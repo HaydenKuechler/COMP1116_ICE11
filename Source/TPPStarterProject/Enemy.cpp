@@ -5,6 +5,7 @@
 #include "GameFramework/CharacterMovementComponent.h"
 #include "MainCharacter.h"
 #include "PatrolPoint.h"
+#include "Item.h"
 #include "Navigation/PathFollowingComponent.h"
 #include "Perception/PawnSensingComponent.h"
 
@@ -30,6 +31,8 @@ AEnemy::AEnemy()
 
 	GetCharacterMovement()->bOrientRotationToMovement = true;
 	GetCharacterMovement()->MaxWalkSpeed = 125.0f;
+
+	Tags.Add("Enemy");
 
 }
 
@@ -164,6 +167,7 @@ void AEnemy::InitializeEnemy()
 	}
 	ActionRadius->OnComponentBeginOverlap.AddDynamic(this, &ThisClass::OnActionRadiusOverlap);
 	ActionRadius->OnComponentEndOverlap.AddDynamic(this, &ThisClass::OnActionRadiusEndOverlap);
+	SpawnDefaultWeapon();
 }
 
 void AEnemy::MoveToTarget(const AActor* Target) const
@@ -191,4 +195,14 @@ void AEnemy::PatrolTimerFinished() const
 void AEnemy::ClearPatrolTimer()
 {
 	GetWorldTimerManager().ClearTimer(PatrolTimer);
+}
+
+void AEnemy::SpawnDefaultWeapon()
+{
+	if (UWorld* World = GetWorld(); World && WeaponClass)
+	{
+		AItem* DefaultWeapon = World->SpawnActor<AItem>(WeaponClass);
+		DefaultWeapon->Equipped(GetMesh(), FName("RightHandSocket"), this);
+		EquippedWeapon = DefaultWeapon;
+	}
 }

@@ -11,6 +11,7 @@ class USceneComponent;
 class USphereComponent;
 class USkeletalMeshComponent;
 class AMainCharacter;
+class UBoxComponent;
 
 UCLASS()
 class TPPSTARTERPROJECT_API AItem : public AActor, public IInteractableInterface
@@ -38,12 +39,39 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Components)
 	TObjectPtr<USkeletalMeshComponent> ItemMesh;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Components)
+	TObjectPtr<UBoxComponent> WeaponBox;
+
+	UPROPERTY(VisibleAnywhere, Category = Components)
+	TObjectPtr<USceneComponent> BoxTraceStart;
+
+	UPROPERTY(VisibleAnywhere, Category = Components)
+	TObjectPtr<USceneComponent> BoxTraceEnd;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item Properties")
+	FVector BoxTraceExtent = FVector(5.f);
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Item Properties")
+	bool bShowBoxDebug = false;
+
 	// Item State
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Interaction)
 	EItemState ItemState = EItemState::EIS_Hovering;
 
 	// Interaction Functions
 	void AttachMeshToSocket(USceneComponent* InParent, const FName& InSocketName) const;
+
+	UFUNCTION(BlueprintCallable)
+	void Equipped(USceneComponent* InParent, FName InSocketName, ABaseCharacter* CharacterInstigator);
+
+	UFUNCTION(BlueprintCallable)
+	void PlayEquipSound() const;
+
+	UFUNCTION(BlueprintCallable)
+	void PlayAttackSound() const;
+
+	UFUNCTION(BlueprintCallable)
+	void PlayHitSound() const;
 
 protected:
 	virtual void BeginPlay() override;
@@ -59,4 +87,21 @@ protected:
 
 	UFUNCTION(BlueprintCallable, Category = Interaction)
 	void EquipItem(AMainCharacter* CharacterInstigator);
+
+	UFUNCTION(BlueprintCallable)
+	virtual void OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor,
+		UPrimitiveComponent* OtherComp, int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
+	UPROPERTY(EditAnywhere, Category = "Item Properties")
+	float Damage = 20.f;
+
+	bool ActorIsSameType(const AActor* OtherActor) const;
+	UPROPERTY(EditAnywhere, Category = Sound)
+	TObjectPtr<USoundBase> EquipSound;
+
+	UPROPERTY(EditAnywhere, Category = Sound)
+	TObjectPtr<USoundBase> AttackSound;
+
+	UPROPERTY(EditAnywhere, Category = Sound)
+	TObjectPtr<USoundBase> HitSound;
+	void BoxTrace(FHitResult& BoxHit);
 };

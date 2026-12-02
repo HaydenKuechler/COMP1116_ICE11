@@ -53,6 +53,9 @@ protected:
 
 	FTimerHandle PatrolTimer;
 
+	UPROPERTY(EditAnywhere, Category = Action)
+	TSubclassOf<AItem> WeaponClass;
+
 	UFUNCTION(BlueprintCallable, Category = Action)
 	void PawnSeen(APawn* SeenPawn);
 
@@ -101,5 +104,6 @@ private:
 	void ClearPatrolTimer();
 	void StartAttackTimer();
 	void ClearAttackTimer();
+	void SpawnDefaultWeapon();
 
 };

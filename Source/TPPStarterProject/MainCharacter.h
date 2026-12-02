@@ -34,9 +34,6 @@ public:
 	UPROPERTY(VisibleAnywhere, Category = Interaction)
 	TObjectPtr<AActor> InteractableActor;
 
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Interaction)
-	TObjectPtr<AItem> EquippedWeapon;
-
 	// States
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"), Category = States)
 	ECharacterState CharacterState = ECharacterState::ECS_Unequipped;

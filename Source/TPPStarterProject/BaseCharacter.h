@@ -6,6 +6,7 @@
 
 // Forward Declarations
 class UAnimMontage;
+class AItem;
 
 UCLASS()
 class TPPSTARTERPROJECT_API ABaseCharacter : public ACharacter
@@ -16,6 +17,9 @@ public:
 	ABaseCharacter();
 	virtual void Tick(float DeltaTime) override;
 	virtual void SetupPlayerInputComponent(class UInputComponent* PlayerInputComponent) override;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Interaction)
+	TObjectPtr<AItem> EquippedWeapon;
 
 protected:
 	virtual void BeginPlay() override;
