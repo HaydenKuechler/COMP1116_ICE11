@@ -76,7 +76,6 @@ protected:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Input)
 	TObjectPtr<UInputAction> QuitAction;
 
-
 	UFUNCTION(BlueprintCallable, Category = Input)
 	void Move(const FInputActionValue& Value);
 
@@ -100,6 +99,10 @@ protected:
 
 	UFUNCTION(BlueprintCallable, Category = Input)
 	void Quit(const FInputActionValue& Value);
+
+	UFUNCTION(BlueprintCallable, Category = Interaction)
+
+	void DodgeEnd();
 
 	// Interaction Functions
 	UFUNCTION(BlueprintCallable, Category = Interaction)
@@ -137,5 +140,11 @@ private:
 	TObjectPtr<UAnimMontage> EquipMontage;
 
 	void PerformSphereTrace();
+
+	UPROPERTY(EditDefaultsOnly, Category = Combat)
+	TObjectPtr<UAnimMontage> DodgeMontage;
+
+	void PlayDodgeMontage();
+
 
 };

@@ -141,10 +141,6 @@ void AMainCharacter::Attack(const FInputActionValue& Value)
 	}
 }
 
-void AMainCharacter::Dodge(const FInputActionValue& Value)
-{
-}
-
 void AMainCharacter::Run(const FInputActionValue& Value)
 {
 	GetCharacterMovement()->MaxWalkSpeed = 600.0f;
@@ -207,6 +203,25 @@ bool AMainCharacter::CanArm() const
 	return ActionState == EActionState::EAS_Unoccupied
 		&& CharacterState == ECharacterState::ECS_Unequipped
 		&& EquippedWeapon;
+}
+
+void AMainCharacter::Dodge(const FInputActionValue& Value)
+{
+	if (ActionState != EActionState::EAS_Unoccupied) { return; }
+	Tags.Add(FName("Dodging"));
+	PlayDodgeMontage();
+	ActionState = EActionState::EAS_Dodge;
+}
+
+void AMainCharacter::DodgeEnd()
+{
+	Tags.Remove(FName("Dodging"));
+	ActionState = EActionState::EAS_Unoccupied;
+}
+
+void AMainCharacter::PlayDodgeMontage()
+{
+	PlayMontageSection(DodgeMontage, FName("Dodge1"));
 }
 
 void AMainCharacter::Disarm()
