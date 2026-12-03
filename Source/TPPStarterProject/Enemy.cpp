@@ -146,7 +146,7 @@ void AEnemy::AttackEnd()
 void AEnemy::StartAttackTimer()
 {
 	EnemyState = EEnemyState::EES_Attacking;
-	GetWorldTimerManager().SetTimer(AttackTimer, this, &AEnemy::Attack, 1.25f, true);
+	GetWorldTimerManager().SetTimer(AttackTimer, this, &AEnemy::Attack, 1.50f, true);
 }
 
 void AEnemy::ClearAttackTimer()
@@ -227,6 +227,8 @@ void AEnemy::GetHit_Implementation(ABaseCharacter* Hitter, const FVector& Impact
 	Super::GetHit_Implementation(Hitter, ImpactPoint);
 	if (AMainCharacter* MainCharacter = Cast<AMainCharacter>(Hitter))
 	{
+		ClearAttackTimer();
 		PlayerDetected(MainCharacter);
+		StartAttackTimer();
 	}
 }
