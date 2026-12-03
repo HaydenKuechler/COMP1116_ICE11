@@ -104,4 +104,6 @@ protected:
 	UPROPERTY(EditAnywhere, Category = Sound)
 	TObjectPtr<USoundBase> HitSound;
 	void BoxTrace(FHitResult& BoxHit);
+
+	void ExecuteGetHit(const FHitResult& BoxHit);
 };

@@ -4,11 +4,16 @@
 #include "Animation/AnimMontage.h"
 #include "Item.h"
 #include <Kismet/GameplayStatics.h>
+#include "Components/BoxComponent.h"
+
+class UBoxComponent;
 
 ABaseCharacter::ABaseCharacter()
 {
 	PrimaryActorTick.bCanEverTick = true;
 
+	EquippedWeapon = nullptr;
+	GetMesh()->SetCollisionResponseToChannel(ECollisionChannel::ECC_Visibility, ECollisionResponse::ECR_Block);
 }
 
 void ABaseCharacter::BeginPlay()
@@ -111,8 +116,10 @@ void ABaseCharacter::GetHit_Implementation(ABaseCharacter* Hitter,
 	SpawnHitParticles(ImpactPoint);
 }
 
-void ABaseCharacter::SetWeaponCollisionEnabled(
-	ECollisionEnabled::Type NewState) const
+void ABaseCharacter::SetWeaponCollisionEnabled(ECollisionEnabled::Type CollisionEnabled) const
 {
-	
+	if (EquippedWeapon)
+	{
+		EquippedWeapon->WeaponBox->SetCollisionEnabled(CollisionEnabled);
+	}
 }

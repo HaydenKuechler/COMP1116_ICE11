@@ -116,6 +116,7 @@ void AItem::OnBoxOverlap(UPrimitiveComponent* OverlappedComponent, AActor* Other
 		if (ActorIsSameType(OtherActor) || OtherActor->ActorHasTag(FName("Dodging"))) { return; }
 		FHitResult BoxHit;
 		BoxTrace(BoxHit);
+		ExecuteGetHit(BoxHit);
 		UGameplayStatics::ApplyDamage(OtherActor, Damage, nullptr, this, nullptr);
 		PlayHitSound();
 	}
@@ -183,6 +184,19 @@ void AItem::Equipped(USceneComponent* InParent, FName InSocketName, ABaseCharact
 		{
 			MainCharacter->ActionState = EActionState::EAS_Unoccupied;
 			MainCharacter->CharacterState = ECharacterState::ECS_EquippedOneHandedWeapon;
+		}
+	}
+}
+
+void AItem::ExecuteGetHit(const FHitResult& BoxHit)
+{
+	ABaseCharacter* BaseCharacter = Cast<ABaseCharacter>(BoxHit.GetActor());
+	ABaseCharacter* OwnerCharacter = Cast<ABaseCharacter>(GetOwner());
+	if (BaseCharacter && OwnerCharacter)
+	{
+		if (const IHitInterface* HitInterface = Cast<IHitInterface>(BaseCharacter))
+		{
+			HitInterface->Execute_GetHit(BoxHit.GetActor(), OwnerCharacter, BoxHit.ImpactPoint);
 		}
 	}
 }

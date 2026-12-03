@@ -27,6 +27,8 @@ public:
 	UFUNCTION(BlueprintCallable, Category = Action)
 	void PlayerDetected(AMainCharacter* MainCharacter);
 
+	virtual void GetHit_Implementation(ABaseCharacter* Hitter, const FVector& ImpactPoint) override;
+
 protected:
 	virtual void BeginPlay() override;
 

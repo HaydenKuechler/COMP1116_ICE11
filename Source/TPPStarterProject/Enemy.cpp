@@ -101,9 +101,24 @@ void AEnemy::OnActionRadiusEndOverlap(UPrimitiveComponent* OverlappedComponent, 
 	{
 		if (AMainCharacter* MainCharacter = Cast<AMainCharacter>(OtherActor))
 		{
-			EnemyState = EEnemyState::EES_Patrolling;
-			ClearAttackTimer();
-			CheckPatrolTarget();
+			if (CombatTarget)
+			{
+				ClearPatrolTimer();
+				if (EnemyState != EEnemyState::EES_Attacking)
+				{
+					Attack();
+				}
+				StartAttackTimer();
+			}
+			else if (APatrolPoint* PatrolPoint = Cast<APatrolPoint>(OtherActor))
+			{
+				if (!CombatTarget)
+				{
+					ClearPatrolTimer();
+					PatrolTarget = Cast<APatrolPoint>(OtherActor)->NextPatrolPoint;
+					CheckPatrolTarget();
+				}
+			}
 		}
 	}
 }
@@ -204,5 +219,14 @@ void AEnemy::SpawnDefaultWeapon()
 		AItem* DefaultWeapon = World->SpawnActor<AItem>(WeaponClass);
 		DefaultWeapon->Equipped(GetMesh(), FName("RightHandSocket"), this);
 		EquippedWeapon = DefaultWeapon;
+	}
+}
+
+void AEnemy::GetHit_Implementation(ABaseCharacter* Hitter, const FVector& ImpactPoint)
+{
+	Super::GetHit_Implementation(Hitter, ImpactPoint);
+	if (AMainCharacter* MainCharacter = Cast<AMainCharacter>(Hitter))
+	{
+		PlayerDetected(MainCharacter);
 	}
 }
