@@ -41,6 +41,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, meta = (AllowPrivateAccess = "true"), Category = States)
 	EActionState ActionState = EActionState::EAS_Unoccupied;
 
+	virtual void GetHit_Implementation(ABaseCharacter* Hitter, const FVector& ImpactPoint) override;
+
 protected:
 	
 	virtual void BeginPlay() override;
@@ -113,6 +115,9 @@ protected:
 
 	UFUNCTION(BlueprintCallable, Category = Interaction)
 	void FinishEquipping();
+
+	UFUNCTION(BlueprintCallable)
+	void HitReactEnd();
 
 	// local functions
 	bool CanAttack() const;

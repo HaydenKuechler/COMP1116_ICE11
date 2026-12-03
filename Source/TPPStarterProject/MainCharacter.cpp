@@ -278,3 +278,15 @@ void AMainCharacter::PerformSphereTrace()
 
 }
 
+void AMainCharacter::GetHit_Implementation(ABaseCharacter* Hitter, const FVector& ImpactPoint)
+{
+	if (ActionState == EActionState::EAS_Dodge) { return; }
+	Super::GetHit_Implementation(Hitter, ImpactPoint);
+	SetWeaponCollisionEnabled(ECollisionEnabled::NoCollision);
+	ActionState = EActionState::EAS_HitReaction;
+}
+void AMainCharacter::HitReactEnd()
+{
+	ActionState = EActionState::EAS_Unoccupied;
+}
+

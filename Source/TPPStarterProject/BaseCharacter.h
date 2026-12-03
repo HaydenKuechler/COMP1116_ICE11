@@ -2,6 +2,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
+#include "HitInterface.h"
 #include "BaseCharacter.generated.h"
 
 // Forward Declarations
@@ -9,7 +10,7 @@ class UAnimMontage;
 class AItem;
 
 UCLASS()
-class TPPSTARTERPROJECT_API ABaseCharacter : public ACharacter
+class TPPSTARTERPROJECT_API ABaseCharacter : public ACharacter, public IHitInterface
 {
 	GENERATED_BODY()
 
@@ -20,6 +21,14 @@ public:
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = Interaction)
 	TObjectPtr<AItem> EquippedWeapon;
+
+	virtual float TakeDamage(float DamageAmount, struct FDamageEvent const& DamageEvent, class AController*
+		EventInstigator, AActor* DamageCauser) override;
+
+	virtual void GetHit_Implementation(ABaseCharacter* Hitter, const FVector& ImpactPoint) override;
+
+	UFUNCTION(BlueprintCallable)
+	void SetWeaponCollisionEnabled(ECollisionEnabled::Type CollisionEnabled) const;
 
 protected:
 	virtual void BeginPlay() override;
@@ -37,4 +46,15 @@ protected:
 
 	// Montage Functions
 	int32 PlayAttackMontage() const;
+
+	void PlayHitReactMontage(const FName& SectionName) const;
+	void DirectionalHitReact(const FVector& ImpactPoint) const;
+
+	UPROPERTY(EditAnywhere, Category = Combat)
+	TObjectPtr<UParticleSystem> HitParticles;
+
+	UFUNCTION(BlueprintCallable, Category = Combat)
+	void SpawnHitParticles(const FVector& ImpactPoint);
+	UPROPERTY(EditDefaultsOnly, Category = Combat)
+	TObjectPtr<UAnimMontage> HitReactMontage;
 };
